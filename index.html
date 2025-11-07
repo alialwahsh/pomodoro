@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pomoduo — Minimal Pomodoro Timer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="wrap">
+    <h1>Pomoduo</h1>
+    <p class="sub">A clean Pomodoro timer with short/long breaks, cycles, and a dark mode.</p>
+  </header>
+
+  <main class="wrap card">
+    <section class="display">
+      <div class="ring">
+        <svg viewBox="0 0 120 120" class="svg">
+          <circle cx="60" cy="60" r="54" class="bg"></circle>
+          <circle cx="60" cy="60" r="54" class="fg" id="progress"></circle>
+        </svg>
+        <div class="time" id="time">25:00</div>
+      </div>
+      <div class="mode" id="modeLabel">Focus</div>
+    </section>
+
+    <section class="controls">
+      <button id="start" class="btn primary">Start</button>
+      <button id="pause" class="btn">Pause</button>
+      <button id="reset" class="btn ghost">Reset</button>
+      <label class="toggle">
+        <input type="checkbox" id="darkToggle" />
+        <span>Dark mode</span>
+      </label>
+    </section>
+
+    <section class="settings">
+      <div class="group">
+        <label>Focus (min)</label>
+        <input type="number" id="focusMin" min="1" max="60" value="25" />
+      </div>
+      <div class="group">
+        <label>Short break (min)</label>
+        <input type="number" id="shortMin" min="1" max="30" value="5" />
+      </div>
+      <div class="group">
+        <label>Long break (min)</label>
+        <input type="number" id="longMin" min="5" max="60" value="15" />
+      </div>
+      <div class="group">
+        <label>Long break every</label>
+        <input type="number" id="longEvery" min="2" max="12" value="4" />
+      </div>
+      <div class="group">
+        <label>Sound</label>
+        <select id="sound">
+          <option value="chime">Chime</option>
+          <option value="bell">Bell</option>
+          <option value="mute">Mute</option>
+        </select>
+      </div>
+      <button id="apply" class="btn">Apply</button>
+    </section>
+
+    <section class="stats">
+      <div>
+        <div class="k">Today’s Focus Sessions</div>
+        <div class="v" id="todayCount">0</div>
+      </div>
+      <div>
+        <div class="k">Cycle</div>
+        <div class="v" id="cycle">1 / 4</div>
+      </div>
+      <div>
+        <div class="k">Status</div>
+        <div class="v" id="status">Ready</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    Works offline • No data leaves your browser
+  </footer>
+
+  <!-- Tiny silent audio placeholders to avoid blocking autoplay errors -->
+  <audio id="chime" preload="auto">
+    <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAAAEsAAA=" type="audio/wav">
+  </audio>
+  <audio id="bell" preload="auto">
+    <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAAAEsAAA=" type="audio/wav">
+  </audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
